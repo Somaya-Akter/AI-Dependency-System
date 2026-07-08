@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Dependency Assessment System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <h2>AI Dependency Assessment System</h2>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#assessment">Assessment</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Quantifying AI Dependency in Higher Education</h1>
+      <p>
+        This system measures students' dependency on Artificial Intelligence tools
+        and analyzes its possible effect on critical thinking, verification habit,
+        confidence, and academic learning behavior.
+      </p>
+      <a href="#assessment" class="btn">Start Assessment</a>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2>Research Objectives</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Measure AI Dependency</h3>
+        <p>Calculate students' AI dependency level using selected behavioral factors.</p>
+      </div>
+
+      <div class="card">
+        <h3>Analyze Critical Thinking</h3>
+        <p>Understand whether excessive AI usage reduces deep thinking ability.</p>
+      </div>
+
+      <div class="card">
+        <h3>Check Verification Habit</h3>
+        <p>Identify whether students verify AI-generated answers before using them.</p>
+      </div>
+
+      <div class="card">
+        <h3>Compare Learning Methods</h3>
+        <p>Compare AI-assisted learning with traditional teacher-led learning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="assessment" class="form-section">
+    <h2>AI Dependency Assessment Form</h2>
+    <p class="section-text">
+      Answer the questions below. The system will calculate your AI Dependency Score automatically.
+    </p>
+
+    <form id="dependencyForm">
+
+      <div class="form-group">
+        <label>Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Education Level</label>
+        <select id="education" required>
+          <option value="">Select education level</option>
+          <option value="SSC">SSC</option>
+          <option value="HSC">HSC</option>
+          <option value="Undergraduate">Undergraduate</option>
+          <option value="Graduate">Graduate</option>
+          <option value="Postgraduate">Postgraduate</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>1. How often do you use AI tools for academic purposes?</label>
+        <select id="aiUsage" required>
+          <option value="">Select option</option>
+          <option value="0">Never</option>
+          <option value="1">Rarely</option>
+          <option value="2">Sometimes</option>
+          <option value="3">Often</option>
+          <option value="4">Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>2. I rely on AI even for simple academic tasks.</label>
+        <select id="reliance" required>
+          <option value="">Select option</option>
+          <option value="1">Strongly Disagree</option>
+          <option value="2">Disagree</option>
+          <option value="3">Neutral</option>
+          <option value="4">Agree</option>
+          <option value="5">Strongly Agree</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>3. Using AI reduces my need to think deeply.</label>
+        <select id="deepThinking" required>
+          <option value="">Select option</option>
+          <option value="1">Strongly Disagree</option>
+          <option value="2">Disagree</option>
+          <option value="3">Neutral</option>
+          <option value="4">Agree</option>
+          <option value="5">Strongly Agree</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>4. How confident are you in completing academic tasks without AI?</label>
+        <select id="confidence" required>
+          <option value="">Select option</option>
+          <option value="1">Very Low</option>
+          <option value="2">Low</option>
+          <option value="3">Moderate</option>
+          <option value="4">High</option>
+          <option value="5">Very High</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>5. How often do you verify AI-generated answers?</label>
+        <select id="verification" required>
+          <option value="">Select option</option>
+          <option value="0">Never</option>
+          <option value="1">Rarely</option>
+          <option value="2">Sometimes</option>
+          <option value="3">Often</option>
+          <option value="4">Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred Learning Method</label>
+        <select id="learningMethod" required>
+          <option value="">Select option</option>
+          <option value="Only Teacher">Only Teacher</option>
+          <option value="Mostly Teacher">Mostly Teacher</option>
+          <option value="Both Equally">Both Equally</option>
+          <option value="Mostly AI Tools">Mostly AI Tools</option>
+          <option value="Only AI Tools">Only AI Tools</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn">Calculate Dependency Score</button>
+    </form>
+
+    <div id="resultBox" class="result-box hidden">
+      <h2>Assessment Result</h2>
+
+      <p><strong>Name:</strong> <span id="resultName"></span></p>
+      <p><strong>Education Level:</strong> <span id="resultEducation"></span></p>
+      <p><strong>Preferred Learning Method:</strong> <span id="resultLearning"></span></p>
+
+      <div class="score-circle">
+        <span id="scoreValue">0</span>
+      </div>
+
+      <h3 id="dependencyLevel"></h3>
+      <p id="suggestion"></p>
+
+      <div class="formula-box">
+        <h4>Used Formula</h4>
+        <p>AI Dependency Score = F1 + F2 + F3 + (5 − C) + (5 − V)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <h2>About This System</h2>
+    <p>
+      This is a prototype web-based assessment system developed for CSE thesis work.
+      It collects student responses and calculates AI Dependency Score based on AI usage,
+      reliance on AI, deep thinking reduction, confidence without AI, and verification behavior.
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2026 AI Dependency Assessment System | CSE Thesis Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
