@@ -1,92 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Dependency Assessment System</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ADAS | AI Dependency Assessment System</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header>
-    <nav class="navbar">
-      <h2>AI Dependency Assessment System</h2>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#assessment">Assessment</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-    </nav>
-  </header>
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">ADAS</span>
+                <span class="brand-text">AI Dependency Assessment System</span>
+            </a>
 
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <h1>Quantifying AI Dependency in Higher Education</h1>
-      <p>
-        This system measures students' dependency on Artificial Intelligence tools
-        and analyzes its possible effect on critical thinking, verification habit,
-        confidence, and academic learning behavior.
-      </p>
-      <a href="#assessment" class="btn">Start Assessment</a>
-    </div>
-  </section>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="overview.html">Research Overview</a></li>
+                <li><a href="assessment.html">Start Assessment</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
 
-  <section class="info-section">
-    <h2>Research Objectives</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Measure AI Dependency</h3>
-        <p>Calculate students' AI dependency level using selected behavioral factors.</p>
-      </div>
+    <main>
 
-      <div class="card">
-        <h3>Analyze Critical Thinking</h3>
-        <p>Understand whether excessive AI usage reduces deep thinking ability.</p>
-      </div>
+        <section class="hero-section">
+            <div class="hero-background"></div>
 
-      <div class="card">
-        <h3>Check Verification Habit</h3>
-        <p>Identify whether students verify AI-generated answers before using them.</p>
-      </div>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                   
 
-      <div class="card">
-        <h3>Compare Learning Methods</h3>
-        <p>Compare AI-assisted learning with traditional teacher-led learning.</p>
-      </div>
-    </div>
-  </section>
+                    <h1>AI Dependency Assessment System <span>(ADAS)</span></h1>
 
-  <section id="assessment" class="form-section">
-    <h2>AI Dependency Assessment Form</h2>
-    <p class="section-text">
-      Answer the questions below. The system will calculate your AI Dependency Score automatically.
-    </p>
+                    <h2>Harnessing AI in Higher Education</h2>
 
-    <form id="dependencyForm">
+                    <p class="hero-description">
+                        Measure how Artificial Intelligence influences your learning behavior,
+                        critical thinking, creativity, verification habits, and academic decision-making.
+                    </p>
 
-      <div class="form-group">
-        <label>Student Name</label>
-        <input type="text" id="studentName" placeholder="Enter your name" required>
-      </div>
+                    <div class="hero-actions">
+                        <a href="assessment.html" class="btn btn-primary">Start Assessment</a>
+                        <a href="overview.html" class="btn btn-secondary">Research Overview</a>
+                    </div>
+                </div>
 
-      <div class="form-group">
-        <label>Education Level</label>
-        <select id="education" required>
-          <option value="">Select education level</option>
-          <option value="SSC">SSC</option>
-          <option value="HSC">HSC</option>
-          <option value="Undergraduate">Undergraduate</option>
-          <option value="Graduate">Graduate</option>
-          <option value="Postgraduate">Postgraduate</option>
-        </select>
-      </div>
+                <div class="hero-card">
+                    <div class="score-preview">
+                        <span class="score-label">AI Dependency Index</span>
+                        <strong>ADI</strong>
+                        <p>Behavioral + Cognitive + Verification Based Scoring Model</p>
+                    </div>
 
-      <div class="form-group">
-        <label>1. How often do you use AI tools for academic purposes?</label>
-        <select id="aiUsage" required>
-          <option value="">Select option</option>
-          <option value="0">Never</option>
-          <option value="1">Rarely</option>
-          <option value="2">Sometimes</option>
-          <option value="3">Often</option>
-          <option value
+                    
+
+                        <div class="mini-stat">
+                            <span>4</span>
+                            <p>Assessment Dimensions</p>
+                        </div>
+
+                        <div class="mini-stat">
+                            <span>100</span>
+                            <p>ADI Score Range</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section white-section">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Why This Research Matters</p>
+                    <h2>Understanding AI dependency in modern education</h2>
+                    <p>
+                        Artificial Intelligence has become an essential academic companion for students worldwide.
+                        While AI can enhance learning, excessive reliance may reduce independent problem-solving,
+                        critical thinking, and creativity.
+                    </p>
+                </div>
+
+                <div class="highlight-box">
+                    <p>
+                        This platform has been developed to help students understand their level of dependency on AI
+                        and encourage responsible AI-assisted learning.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section soft-section">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Assessment Dimensions</p>
+                    <h2>What ADAS measures</h2>
+                </div>
+
+                <div class="dimension-grid">
+                    <div class="dimension-card">
+                        <div class="dimension-icon">🤖</div>
+                        <h3>AI Usage Behavior</h3>
+                        <p>Evaluate how frequently and in what ways AI tools are used for academic activities.</p>
+                    </div>
+
+                    <div class="dimension-card">
+                        <div class="dimension-icon">🧠</div>
+                        <h3>Critical Thinking</h3>
+                        <p>Measure the ability to analyze, reason, and solve problems independently.</p>
+                    </div>
+
+                    <div class="dimension-card">
+                        <div class="dimension-icon">💡</div>
+                        <h3>Creativity</h3>
+                        <p>Assess originality, idea generation, and creative problem-solving skills.</p>
+                    </div>
+
+                    <div class="dimension-card">
+                        <div class="dimension-icon">✅</div>
+                        <h3>Verification Habit</h3>
+                        <p>Examine whether AI-generated information is verified before use.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section white-section">
+            <div class="container two-column">
+                <div>
+                    <p class="eyebrow">AI Dependency Index</p>
+                    <h2>Research-based ADI scoring model</h2>
+                    <p>
+                        The AI Dependency Index (ADI) is a research-based scoring model designed to quantify
+                        a student's dependence on artificial intelligence.
+                    </p>
+
+                    <p>
+                        The assessment combines behavioral, cognitive, and verification-based indicators
+                        to generate an overall dependency score and classification.
+                    </p>
+                </div>
+
+                <div class="index-card">
+                    <h3>Interpret Your Results</h3>
+
+                    <div class="scale-row">
+                        <span>0–30</span>
+                        <p>Low Dependency</p>
+                    </div>
+
+                    <div class="scale-row">
+                        <span>31–60</span>
+                        <p>Moderate Dependency</p>
+                    </div>
+
+                    <div class="scale-row">
+                        <span>61–80</span>
+                        <p>High Dependency</p>
+                    </div>
+
+                    <div class="scale-row">
+                        <span>81–100</span>
+                        <p>Very High Dependency</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section soft-section">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Research Objectives</p>
+                    <h2>Core objectives of the thesis</h2>
+                </div>
+
+                <div class="objective-wrapper">
+                    <div class="objective-item">
+                        <span>01</span>
+                        <p>Develop a model for measuring students' dependency on Artificial Intelligence.</p>
+                    </div>
+
+                    <div class="objective-item">
+                        <span>02</span>
+                        <p>Identify the level of AI usage at which dependency becomes harmful.</p>
+                    </div>
+
+                    <div class="objective-item">
+                        <span>03</span>
+                        <p>Investigate whether students verify AI-generated responses before use.</p>
+                    </div>
+
+                    <div class="objective-item">
+                        <span>04</span>
+                        <p>Compare AI-assisted learning with teacher-led learning in conceptual understanding.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to discover your AI dependency level?</h2>
+
+                <p>
+                    Take the assessment and receive your personalized AI Dependency Index score.
+                </p>
+
+                <a href="assessment.html" class="btn btn-light">Start Assessment</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>Department of Computer Science and Engineering</p>
+            <p>Research Project 2026</p>
+            <p>AI Dependency Assessment System (ADAS)</p>
+            <p>Harnessing AI Responsibly in Education</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment Result | ADAS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">ADAS</span>
+                <span class="brand-text">AI Dependency Assessment System</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="overview.html">Research Overview</a></li>
+                <li><a href="assessment.html">Start Assessment</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">Assessment Result</p>
+                <h1>Your AI Dependency Index Report</h1>
+                <p>
+                    Review your ADI score, dependency level, dimension breakdown, and recommendations.
+                </p>
+            </div>
+        </section>
+
+        <section class="section soft-section">
+            <div class="container">
+
+                <div id="noResultBox" class="empty-state hidden">
+                    <h2>No assessment result found</h2>
+                    <p>Please complete the assessment first to generate your ADI report.</p>
+                    <a href="assessment.html" class="btn btn-primary">Start Assessment</a>
+                </div>
+
+                <div id="resultBox" class="result-layout hidden">
+
+                    <div class="result-summary-card">
+                        <p class="eyebrow">AI Dependency Index</p>
+
+                        <div class="score-ring">
+                            <span id="resultScore">0</span>
+                            <small>/100</small>
+                        </div>
+
+                        <h2 id="resultLevel">Dependency Level</h2>
+
+                        <p id="resultMessage"></p>
+
+                        <div class="result-actions">
+                            <a href="assessment.html" class="btn btn-primary">Retake Assessment</a>
+                            <button id="printBtn" class="btn btn-secondary">Print Report</button>
+                        </div>
+                    </div>
+
+                    <div class="result-detail-card">
+                        <h2>Student Profile</h2>
+
+                        <div class="profile-grid">
+                            <div>
+                                <span>Email</span>
+                                <strong id="profileEmail">---</strong>
+                            </div>
+
+                            <div>
+                                <span>Name</span>
+                                <strong id="profileName">---</strong>
+                            </div>
+
+                            <div>
+                                <span>Age</span>
+                                <strong id="profileAge">---</strong>
+                            </div>
+
+                            <div>
+                                <span>Education Level</span>
+                                <strong id="profileEducation">---</strong>
+                            </div>
+                        </div>
+
+                        <h2 class="result-subtitle">Dimension Breakdown</h2>
+
+                        <div id="breakdownContainer"></div>
+
+                        <h2 class="result-subtitle">Personalized Recommendations</h2>
+
+                        <ul id="recommendationList" class="recommendation-list"></ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>Department of Computer Science and Engineering</p>
+            <p>AI Dependency Assessment System (ADAS)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

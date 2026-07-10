@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | ADAS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">ADAS</span>
+                <span class="brand-text">AI Dependency Assessment System</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="overview.html">Research Overview</a></li>
+                <li><a href="assessment.html">Start Assessment</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">Prototype Dashboard</p>
+                <h1>Assessment History Dashboard</h1>
+                <p>
+                    This dashboard shows locally saved assessment records from this browser.
+                </p>
+            </div>
+        </section>
+
+        <section class="section soft-section">
+            <div class="container">
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <span>Total Attempts</span>
+                        <strong id="totalAttempts">0</strong>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <span>Average ADI Score</span>
+                        <strong id="averageScore">0</strong>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <span>High Risk Cases</span>
+                        <strong id="highRiskCases">0</strong>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <span>Latest Score</span>
+                        <strong id="latestScore">0</strong>
+                    </div>
+                </div>
+
+                <div class="history-card">
+                    <div class="history-header">
+                        <h2>Saved Assessment History</h2>
+                        <button id="clearHistoryBtn" class="btn btn-danger">Clear History</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Email</th>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Education</th>
+                                    <th>ADI Score</th>
+                                    <th>Level</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="historyTableBody">
+                                <tr>
+                                    <td colspan="7">No data available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>Department of Computer Science and Engineering</p>
+            <p>AI Dependency Assessment System (ADAS)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

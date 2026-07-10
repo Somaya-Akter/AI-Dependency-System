@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Start Assessment | ADAS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">ADAS</span>
+                <span class="brand-text">AI Dependency Assessment System</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="overview.html">Research Overview</a></li>
+                <li><a href="assessment.html" class="active">Start Assessment</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">Interactive Student Assessment</p>
+                <h1>Calculate Your AI Dependency Index</h1>
+                <p>
+                    Login or create an account, then answer 15 interactive questions one by one.
+                </p>
+            </div>
+        </section>
+
+        <section class="section soft-section">
+            <div class="container">
+
+                <div id="authCard" class="auth-card">
+                    <div class="auth-header">
+                        <p class="eyebrow">Student Access</p>
+                        <h2>Login or Create Your ADAS Account</h2>
+                        <p>
+                            This prototype login system uses browser storage for thesis demonstration.
+                        </p>
+                    </div>
+
+                    <div class="auth-tabs">
+                        <button id="loginTab" class="auth-tab active" type="button">Login</button>
+                        <button id="signupTab" class="auth-tab" type="button">Sign Up</button>
+                    </div>
+
+                    <form id="loginForm" class="auth-form">
+                        <div class="input-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width-btn">Login</button>
+
+                        <p id="loginMessage" class="form-message"></p>
+                    </form>
+
+                    <form id="signupForm" class="auth-form hidden">
+                        <div class="input-group">
+                            <label for="signupEmail">Email</label>
+                            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="Create password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width-btn">Create Account</button>
+
+                        <p id="signupMessage" class="form-message"></p>
+                    </form>
+                </div>
+
+                <div id="studentInfoCard" class="auth-card hidden">
+                    <div class="auth-header">
+                        <p class="eyebrow">Student Information</p>
+                        <h2>Tell Us About Yourself</h2>
+                        <p>
+                            Only basic information is required before starting the assessment.
+                        </p>
+                    </div>
+
+                    <form id="studentInfoForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="studentName">Full Name</label>
+                                <input type="text" id="studentName" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="studentAge">Age</label>
+                                <input type="number" id="studentAge" min="10" max="80" placeholder="Enter your age" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="educationLevel">Education Level</label>
+                                <select id="educationLevel" required>
+                                    <option value="">Select education level</option>
+                                    <option value="SSC">SSC</option>
+                                    <option value="HSC">HSC</option>
+                                    <option value="Undergraduate">Undergraduate</option>
+                                    <option value="Graduate">Graduate</option>
+                                    <option value="Postgraduate">Postgraduate</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+
+                            <div id="otherEducationGroup" class="input-group hidden">
+                                <label for="otherEducation">Write Your Education Level</label>
+                                <input type="text" id="otherEducation" placeholder="Example: Diploma / Class 10 / Master's">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width-btn">
+                            Start Interactive Assessment
+                        </button>
+                    </form>
+                </div>
+
+                <div id="quizCard" class="quiz-card hidden">
+                    <div class="quiz-top">
+                        <div>
+                            <p class="eyebrow">Interactive ADAS Quiz</p>
+                            <h2 id="quizTitle">Question</h2>
+                        </div>
+
+                        <div class="quiz-counter">
+                            <span id="currentQuestionNumber">1</span>
+                            <small>/15</small>
+                        </div>
+                    </div>
+
+                    <div class="quiz-progress">
+                        <div id="quizProgressFill"></div>
+                    </div>
+
+                    <div id="questionArea"></div>
+
+                    <div class="quiz-actions">
+                        <button id="prevQuestionBtn" class="btn btn-secondary" type="button">Previous</button>
+                        <button id="nextQuestionBtn" class="btn btn-primary" type="button">Next Question</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>Department of Computer Science and Engineering</p>
+            <p>AI Dependency Assessment System (ADAS)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
