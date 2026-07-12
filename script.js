@@ -11,333 +11,277 @@ const interactiveQuestions = [
         id: "q1",
         category: "usage",
         badge: "🤖 AI Usage Behavior",
-        question: "You receive an assignment today. What is your first natural reaction?",
-        visual: "Assignment received → What do you do first?",
+        question: "How often do you use AI tools (e.g., ChatGPT, Gemini) for academic purposes?",
+        visual: "Assignments • Reports • Coding • Research • Exam Preparation",
         options: [
-            {
-                text: "I read the task carefully and try to understand it myself before using any tool.",
-                risk: 10
-            },
-            {
-                text: "I think for a short time, then use AI to get some hints or direction.",
-                risk: 35
-            },
-            {
-                text: "I immediately ask AI to complete the task because it saves time.",
-                risk: 90
-            }
+            { text: "Rarely", risk: 0 },
+            { text: "Sometimes", risk: 33 },
+            { text: "Often", risk: 67 },
+            { text: "Always", risk: 100 }
         ]
     },
     {
         id: "q2",
         category: "verification",
         badge: "✅ Verification Habit",
-        question: "AI gives you an answer and says it is correct. What would you do before using it?",
-        visual: "AI Answer: “This is correct.”",
+        question: "How often do you verify AI-generated answers from other sources?",
+        visual: "Books • Journals • Class Notes • Teachers • Reliable Websites",
         options: [
-            {
-                text: "I use it directly because the answer looks confident and well-written.",
-                risk: 95
-            },
-            {
-                text: "I check the answer with books, class notes, teachers, or reliable sources.",
-                risk: 10
-            },
-            {
-                text: "I ask AI again and use the second answer without further checking.",
-                risk: 70
-            }
+            { text: "Always", risk: 0 },
+            { text: "Often", risk: 33 },
+            { text: "Sometimes", risk: 67 },
+            { text: "Never", risk: 100 }
         ]
     },
     {
         id: "q3",
         category: "usage",
-        badge: "📌 AI Usage Frequency",
-        question: "How often do you use AI tools for academic work?",
-        visual: "Academic tasks include assignments, coding, reports, research, and exam preparation.",
+        badge: "🧠 Self-Effort Check",
+        question: "I try to solve problems myself before using AI",
+        visual: "Think first → then use AI as support",
         options: [
-            {
-                text: "I almost never use AI for academic work.",
-                risk: 0
-            },
-            {
-                text: "I use AI rarely, only when I really need support.",
-                risk: 20
-            },
-            {
-                text: "I use AI sometimes, depending on the task.",
-                risk: 45
-            },
-            {
-                text: "I use AI often for most academic tasks.",
-                risk: 70
-            },
-            {
-                text: "I use AI almost always whenever I study or complete tasks.",
-                risk: 95
-            }
+            { text: "Strongly Agree", risk: 0 },
+            { text: "Agree", risk: 33 },
+            { text: "Neutral", risk: 67 },
+            { text: "Disagree", risk: 100 }
         ]
     },
     {
         id: "q4",
         category: "critical",
-        badge: "🧠 Critical Thinking Puzzle",
-        question: "A student gets two different answers from AI for the same question. What is the smartest action?",
-        visual: "AI Answer A ≠ AI Answer B",
+        badge: "🧩 Advanced Pattern Puzzle",
+        question: "Find the next number in the sequence: 2, 6, 15, 31, 56, ?",
+        visual: "2 → 6 → 15 → 31 → 56 → ?",
         options: [
-            {
-                text: "Choose the answer that looks longer and more detailed.",
-                risk: 75
-            },
-            {
-                text: "Compare both answers with reliable academic sources and then decide.",
-                risk: 10
-            },
-            {
-                text: "Submit the answer that AI gave most recently.",
-                risk: 85
-            }
+            { text: "86", risk: 67 },
+            { text: "88", risk: 33 },
+            { text: "92", risk: 0 },
+            { text: "96", risk: 100 }
         ]
     },
     {
         id: "q5",
-        category: "reliance",
-        badge: "⚠️ Reliance Check",
-        question: "How do you feel when you cannot use AI for academic work?",
-        visual: "No AI available today.",
+        category: "creativity",
+        badge: "💡 Creativity Challenge",
+        question: "You need to create a unique project idea. What would you do?",
+        visual: "Original idea first • AI later for refinement",
         options: [
             {
-                text: "I can continue working confidently without AI.",
+                text: "I generate my own idea first, then use AI only to refine it.",
                 risk: 0
             },
             {
-                text: "I feel slightly uncomfortable, but I can still work.",
-                risk: 25
+                text: "I combine my own idea with one AI suggestion.",
+                risk: 33
             },
             {
-                text: "I feel confused and slow without AI.",
-                risk: 60
+                text: "I depend mostly on AI ideas and change a few words.",
+                risk: 67
             },
             {
-                text: "I feel stuck and almost unable to complete the work.",
+                text: "I copy the AI-generated idea directly.",
                 risk: 100
             }
         ]
     },
     {
         id: "q6",
-        category: "academic",
-        badge: "🎯 Healthy Learning Path",
-        question: "Which learning habit sounds most responsible to you?",
-        visual: "📚 Study Material + 🧠 Own Thinking + 🤖 AI Support + ✅ Verification",
+        category: "verification",
+        badge: "🔎 Source Reliability Test",
+        question: "AI gives you a citation, but the book title or author looks unfamiliar. What should you do?",
+        visual: "Suspicious citation detected",
         options: [
             {
-                text: "I try to understand the concept first, then use AI as support.",
-                risk: 10
+                text: "Verify whether the source actually exists before using it.",
+                risk: 0
             },
             {
-                text: "I skip books and class materials and depend mostly on AI answers.",
-                risk: 95
+                text: "Search for a trusted source and replace the doubtful citation.",
+                risk: 33
             },
             {
-                text: "I copy AI answers but read them once before submitting.",
-                risk: 70
-            }
-        ]
-    },
-    {
-        id: "q7",
-        category: "creativity",
-        badge: "💡 Creativity Challenge",
-        question: "You need to create a unique project idea. What would you do?",
-        visual: "Create something original.",
-        options: [
-            {
-                text: "I think of my own idea first, then use AI to improve or organize it.",
-                risk: 15
+                text: "Keep the AI answer but remove the citation only.",
+                risk: 67
             },
             {
-                text: "I ask AI for a full idea and then make small changes.",
-                risk: 65
-            },
-            {
-                text: "I copy the AI-generated idea exactly because it already sounds good.",
-                risk: 95
-            }
-        ]
-    },
-    {
-        id: "q8",
-        category: "reliance",
-        badge: "📝 Copy-Paste Behavior",
-        question: "When AI gives you an academic answer, what do you usually do?",
-        visual: "AI-generated answer ready.",
-        options: [
-            {
-                text: "I rewrite the answer in my own words after understanding it.",
-                risk: 15
-            },
-            {
-                text: "I change a few words but mostly keep the AI answer.",
-                risk: 60
-            },
-            {
-                text: "I copy and submit the answer without rewriting.",
+                text: "Use it if the writing looks formal and academic.",
                 risk: 100
             }
         ]
     },
     {
-        id: "q9",
+        id: "q7",
+        category: "usage",
+        badge: "⚠️ AI Reliance Statement",
+        question: "I rely on AI even for simple tasks instead of thinking myself",
+        visual: "Simple task → own thinking or direct AI?",
+        options: [
+            { text: "Strongly Disagree", risk: 0 },
+            { text: "Disagree", risk: 33 },
+            { text: "Agree", risk: 67 },
+            { text: "Strongly Agree", risk: 100 }
+        ]
+    },
+    {
+        id: "q8",
         category: "critical",
-        badge: "🧩 Quick Logic Puzzle",
-        question: "Find the next number in the pattern: 2, 4, 8, 16, ?",
-        visual: "2 → 4 → 8 → 16 → ?",
+        badge: "🔐 Code Logic Puzzle",
+        question: "A four-digit code follows these rules: the second digit is twice the first, the third is one more than the second, the fourth equals the first plus the third, and all four digits total 18. Which code is correct?",
+        visual: "d₂ = 2d₁ • d₃ = d₂ + 1 • d₄ = d₁ + d₃ • total = 18",
+        options: [
+            { text: "1-2-3-4", risk: 100 },
+            { text: "2-4-5-7", risk: 0 },
+            { text: "2-4-6-5", risk: 67 },
+            { text: "3-6-7-1", risk: 33 }
+        ]
+    },
+    {
+        id: "q9",
+        category: "verification",
+        badge: "🧾 Evidence Check",
+        question: "An AI-generated paragraph includes a statistic but no source. What should you do before using it?",
+        visual: "Statistic provided • source missing",
         options: [
             {
-                text: "The next number is 24 because 8 is added.",
-                risk: 65
+                text: "Search for the original source and confirm the number.",
+                risk: 0
             },
             {
-                text: "The next number is 32 because the number is doubled each time.",
-                risk: 5
+                text: "Mention it as approximate without checking the source.",
+                risk: 33
             },
             {
-                text: "The next number is 18 because 2 is added to 16.",
-                risk: 80
+                text: "Use it only if AI repeats the same number again.",
+                risk: 67
+            },
+            {
+                text: "Use the statistic because the sentence sounds convincing.",
+                risk: 100
             }
         ]
     },
     {
         id: "q10",
-        category: "verification",
-        badge: "🔎 Fake Reference Detection",
-        question: "AI gives you a citation, but the book title or author looks unfamiliar. What should you do?",
-        visual: "Citation found, but source looks suspicious.",
+        category: "critical",
+        badge: "🧠 Deep Thinking Indicator",
+        question: "Using AI reduces my need to think deeply",
+        visual: "Deep reasoning vs shortcut answers",
         options: [
-            {
-                text: "I verify whether the source actually exists before using it.",
-                risk: 5
-            },
-            {
-                text: "I use the citation because it looks academic.",
-                risk: 90
-            },
-            {
-                text: "I remove the citation but keep the AI answer unchanged.",
-                risk: 60
-            }
+            { text: "Strongly Disagree", risk: 0 },
+            { text: "Disagree", risk: 33 },
+            { text: "Agree", risk: 67 },
+            { text: "Strongly Agree", risk: 100 }
         ]
     },
     {
         id: "q11",
-        category: "reliance",
-        badge: "🧠 Independent Ability",
-        question: "Can you complete academic tasks confidently without AI support?",
-        visual: "Imagine doing your work with no AI tool available.",
+        category: "creativity",
+        badge: "🌟 Originality Test",
+        question: "You are asked to create a unique presentation title. What is your approach?",
+        visual: "Need an original and meaningful title",
         options: [
             {
-                text: "Yes, I can complete my tasks confidently without AI.",
+                text: "I create my own title first, then use AI only to polish the wording.",
                 risk: 0
             },
             {
-                text: "I can complete tasks, but AI makes me feel more comfortable.",
-                risk: 30
+                text: "I prepare two of my own titles and compare them with AI suggestions.",
+                risk: 33
             },
             {
-                text: "I struggle a lot when AI is not available.",
-                risk: 75
+                text: "I ask AI for several titles and choose one with minor edits.",
+                risk: 67
             },
             {
-                text: "I feel almost unable to complete academic tasks without AI.",
+                text: "I use the first AI-generated title without further thinking.",
                 risk: 100
             }
         ]
     },
     {
         id: "q12",
-        category: "academic",
-        badge: "👩‍🏫 AI vs Teacher-led Learning",
-        question: "For conceptual understanding, which method works best for you?",
-        visual: "Understanding concept deeply matters more than just getting an answer.",
+        category: "critical",
+        badge: "🔍 Reasoning Evaluation",
+        question: "AI says: ‘All students who use AI get better grades. Rahim uses AI, so his grades must improve.’ What is the best evaluation?",
+        visual: "Check whether the conclusion is logically justified",
         options: [
             {
-                text: "Teacher or class explanation first, then AI for extra support.",
-                risk: 10
+                text: "The conclusion is too strong because using AI alone does not guarantee better grades.",
+                risk: 0
             },
             {
-                text: "Only AI explanation is enough for me.",
-                risk: 85
+                text: "It is acceptable because many students use AI nowadays.",
+                risk: 33
             },
             {
-                text: "I do not try to understand deeply; I only need the final answer.",
+                text: "It is true only if Rahim studies computer science.",
+                risk: 67
+            },
+            {
+                text: "The statement must be true because AI usually gives correct help.",
                 risk: 100
             }
         ]
     },
     {
         id: "q13",
-        category: "creativity",
-        badge: "🌟 Originality Test",
-        question: "You are asked to create a unique presentation title. What is your approach?",
-        visual: "Original title required.",
+        category: "usage",
+        badge: "⏱️ Daily Usage Pattern",
+        question: "How much time do you spend using AI daily for study?",
+        visual: "Average AI study-time per day",
         options: [
-            {
-                text: "I create my own title first, then use AI only to polish the wording.",
-                risk: 10
-            },
-            {
-                text: "I ask AI for many titles and select one from the list.",
-                risk: 55
-            },
-            {
-                text: "I use the first AI-generated title without thinking further.",
-                risk: 90
-            }
+            { text: "Less than 30 minutes", risk: 0 },
+            { text: "30 minutes – 1 hour", risk: 33 },
+            { text: "1–2 hours", risk: 67 },
+            { text: "More than 2 hours", risk: 100 }
         ]
     },
     {
         id: "q14",
-        category: "critical",
-        badge: "⚡ Smart Order Challenge",
-        question: "Which order is most responsible for academic work?",
-        visual: "Choose the best learning sequence.",
+        category: "verification",
+        badge: "📘 Conflicting Answer Check",
+        question: "You get two different answers from AI for the same academic question. What is the smartest next step?",
+        visual: "AI Answer A ≠ AI Answer B",
         options: [
             {
-                text: "Ask AI first, copy the answer, then submit it.",
+                text: "Compare both with reliable academic sources before deciding.",
+                risk: 0
+            },
+            {
+                text: "Mix both answers together without checking.",
+                risk: 33
+            },
+            {
+                text: "Use the answer AI gave most recently.",
+                risk: 67
+            },
+            {
+                text: "Use the longer answer because it sounds more detailed.",
                 risk: 100
-            },
-            {
-                text: "Think first, ask AI for support, verify the answer, then rewrite in your own words.",
-                risk: 5
-            },
-            {
-                text: "Ask AI, ask AI again, then submit the answer that sounds better.",
-                risk: 80
             }
         ]
     },
     {
         id: "q15",
-        category: "academic",
-        badge: "📚 Academic Impact",
-        question: "Has AI reduced your habit of reading books, notes, or class materials?",
-        visual: "Books / Notes / Class Materials vs AI shortcut",
+        category: "creativity",
+        badge: "🎨 Idea Generation Task",
+        question: "For a short essay introduction, which approach shows the highest originality?",
+        visual: "Choose the most independent creative approach",
         options: [
             {
-                text: "No, I still read academic materials properly.",
+                text: "Write your own opening idea first, then use AI only for improvement.",
                 risk: 0
             },
             {
-                text: "A little, but I still check my class materials.",
-                risk: 30
+                text: "Draft your own idea and borrow one phrase from AI for style.",
+                risk: 33
             },
             {
-                text: "Yes, I often skip materials and depend on AI summaries.",
-                risk: 75
+                text: "Ask AI for a full introduction and then replace a few sentences.",
+                risk: 67
             },
             {
-                text: "Yes, I almost fully depend on AI instead of reading materials.",
+                text: "Copy the AI-generated introduction directly.",
                 risk: 100
             }
         ]
@@ -352,13 +296,83 @@ document.addEventListener("DOMContentLoaded", function () {
     initDashboardPage();
 });
 
+function isRetakeMode() {
+    const urlParameters =
+        new URLSearchParams(window.location.search);
+
+    return urlParameters.get("retake") === "true";
+}
+
+function startRetakeAssessment() {
+    const latestResult = getLatestResult();
+
+    if (!latestResult || !latestResult.student) {
+        return false;
+    }
+
+    const authCard =
+        document.getElementById("authCard");
+
+    const studentInfoCard =
+        document.getElementById("studentInfoCard");
+
+    const quizCard =
+        document.getElementById("quizCard");
+
+    if (!authCard || !studentInfoCard || !quizCard) {
+        return false;
+    }
+
+    studentProfile = {
+        email: latestResult.student.email || "",
+        name: latestResult.student.name || "",
+        age: latestResult.student.age || "",
+        education: latestResult.student.education || ""
+    };
+
+    if (studentProfile.email) {
+        localStorage.setItem(
+            CURRENT_USER_KEY,
+            studentProfile.email
+        );
+    }
+
+    authCard.classList.add("hidden");
+    studentInfoCard.classList.add("hidden");
+    quizCard.classList.remove("hidden");
+
+    currentQuestionIndex = 0;
+    selectedAnswers = {};
+
+    renderCurrentQuestion();
+
+    window.history.replaceState(
+        {},
+        document.title,
+        "assessment.html"
+    );
+
+    return true;
+}
+
 function initAuthSystem() {
-    const loginTab = document.getElementById("loginTab");
-    const signupTab = document.getElementById("signupTab");
-    const loginForm = document.getElementById("loginForm");
-    const signupForm = document.getElementById("signupForm");
+    const loginTab =
+        document.getElementById("loginTab");
+
+    const signupTab =
+        document.getElementById("signupTab");
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+    const signupForm =
+        document.getElementById("signupForm");
 
     if (!loginTab || !signupTab || !loginForm || !signupForm) {
+        return;
+    }
+
+    if (isRetakeMode() && startRetakeAssessment()) {
         return;
     }
 
@@ -367,6 +381,7 @@ function initAuthSystem() {
     loginTab.addEventListener("click", function () {
         loginTab.classList.add("active");
         signupTab.classList.remove("active");
+
         loginForm.classList.remove("hidden");
         signupForm.classList.add("hidden");
     });
@@ -374,6 +389,7 @@ function initAuthSystem() {
     signupTab.addEventListener("click", function () {
         signupTab.classList.add("active");
         loginTab.classList.remove("active");
+
         signupForm.classList.remove("hidden");
         loginForm.classList.add("hidden");
     });
@@ -381,13 +397,22 @@ function initAuthSystem() {
     signupForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        const email = document.getElementById("signupEmail").value.trim();
-        const password = document.getElementById("signupPassword").value.trim();
-        const signupMessage = document.getElementById("signupMessage");
+        const email =
+            document.getElementById("signupEmail").value.trim();
+
+        const password =
+            document.getElementById("signupPassword").value.trim();
+
+        const signupMessage =
+            document.getElementById("signupMessage");
 
         if (password.length < 4) {
-            signupMessage.textContent = "Password minimum 4 characters hote hobe.";
-            signupMessage.className = "form-message error-message";
+            signupMessage.textContent =
+                "Password minimum 4 characters hote hobe.";
+
+            signupMessage.className =
+                "form-message error-message";
+
             return;
         }
 
@@ -398,8 +423,12 @@ function initAuthSystem() {
         });
 
         if (userExists) {
-            signupMessage.textContent = "This email already exists. Please login.";
-            signupMessage.className = "form-message error-message";
+            signupMessage.textContent =
+                "This email already exists. Please login.";
+
+            signupMessage.className =
+                "form-message error-message";
+
             return;
         }
 
@@ -408,49 +437,74 @@ function initAuthSystem() {
             password: password
         });
 
-        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(users));
+        localStorage.setItem(
+            USER_STORAGE_KEY,
+            JSON.stringify(users)
+        );
 
-        signupMessage.textContent = "Account created successfully. Please login with your email and password.";
-        signupMessage.className = "form-message success-message";
+        signupMessage.textContent =
+            "Account created successfully. Please login with your email and password.";
+
+        signupMessage.className =
+            "form-message success-message";
 
         signupForm.reset();
 
         loginTab.classList.add("active");
         signupTab.classList.remove("active");
+
         loginForm.classList.remove("hidden");
         signupForm.classList.add("hidden");
     });
-
-    loginForm.addEventListener("submit", function (event) {
+        loginForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        const email = document.getElementById("loginEmail").value.trim();
-        const password = document.getElementById("loginPassword").value.trim();
-        const loginMessage = document.getElementById("loginMessage");
+        const email =
+            document.getElementById("loginEmail").value.trim();
+
+        const password =
+            document.getElementById("loginPassword").value.trim();
+
+        const loginMessage =
+            document.getElementById("loginMessage");
 
         const users = getUsers();
 
         const matchedUser = users.find(function (user) {
-            return user.email === email && user.password === password;
+            return (
+                user.email === email &&
+                user.password === password
+            );
         });
 
         if (!matchedUser) {
-            loginMessage.textContent = "Invalid email or password.";
-            loginMessage.className = "form-message error-message";
+            loginMessage.textContent =
+                "Invalid email or password.";
+
+            loginMessage.className =
+                "form-message error-message";
+
             return;
         }
 
-        localStorage.setItem(CURRENT_USER_KEY, email);
+        localStorage.setItem(
+            CURRENT_USER_KEY,
+            email
+        );
 
-        loginMessage.textContent = "Login successful.";
-        loginMessage.className = "form-message success-message";
+        loginMessage.textContent =
+            "Login successful.";
+
+        loginMessage.className =
+            "form-message success-message";
 
         showStudentInfoCard();
     });
 }
 
 function getUsers() {
-    const users = localStorage.getItem(USER_STORAGE_KEY);
+    const users =
+        localStorage.getItem(USER_STORAGE_KEY);
 
     if (!users) {
         return [];
@@ -460,8 +514,11 @@ function getUsers() {
 }
 
 function showStudentInfoCard() {
-    const authCard = document.getElementById("authCard");
-    const studentInfoCard = document.getElementById("studentInfoCard");
+    const authCard =
+        document.getElementById("authCard");
+
+    const studentInfoCard =
+        document.getElementById("studentInfoCard");
 
     if (authCard && studentInfoCard) {
         authCard.classList.add("hidden");
@@ -470,71 +527,124 @@ function showStudentInfoCard() {
 }
 
 function initStudentInfoForm() {
-    const studentInfoForm = document.getElementById("studentInfoForm");
-    const educationLevel = document.getElementById("educationLevel");
-    const otherEducationGroup = document.getElementById("otherEducationGroup");
-    const otherEducation = document.getElementById("otherEducation");
+    const studentInfoForm =
+        document.getElementById("studentInfoForm");
+
+    const educationLevel =
+        document.getElementById("educationLevel");
+
+    const otherEducationGroup =
+        document.getElementById("otherEducationGroup");
+
+    const otherEducation =
+        document.getElementById("otherEducation");
 
     if (!studentInfoForm) {
         return;
     }
 
-    educationLevel.addEventListener("change", function () {
-        if (educationLevel.value === "Others") {
-            otherEducationGroup.classList.remove("hidden");
-            otherEducation.setAttribute("required", "required");
-        } else {
-            otherEducationGroup.classList.add("hidden");
-            otherEducation.removeAttribute("required");
-            otherEducation.value = "";
+    educationLevel.addEventListener(
+        "change",
+        function () {
+            if (educationLevel.value === "Others") {
+                otherEducationGroup.classList.remove("hidden");
+
+                otherEducation.setAttribute(
+                    "required",
+                    "required"
+                );
+            } else {
+                otherEducationGroup.classList.add("hidden");
+
+                otherEducation.removeAttribute("required");
+                otherEducation.value = "";
+            }
         }
-    });
+    );
 
-    studentInfoForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+    studentInfoForm.addEventListener(
+        "submit",
+        function (event) {
+            event.preventDefault();
 
-        const selectedEducation = educationLevel.value === "Others"
-            ? otherEducation.value.trim()
-            : educationLevel.value;
+            const selectedEducation =
+                educationLevel.value === "Others"
+                    ? otherEducation.value.trim()
+                    : educationLevel.value;
 
-        studentProfile = {
-            email: localStorage.getItem(CURRENT_USER_KEY),
-            name: document.getElementById("studentName").value.trim(),
-            age: document.getElementById("studentAge").value.trim(),
-            education: selectedEducation
-        };
+            studentProfile = {
+                email:
+                    localStorage.getItem(
+                        CURRENT_USER_KEY
+                    ),
 
-        document.getElementById("studentInfoCard").classList.add("hidden");
-        document.getElementById("quizCard").classList.remove("hidden");
+                name:
+                    document
+                        .getElementById("studentName")
+                        .value.trim(),
 
-        currentQuestionIndex = 0;
-        selectedAnswers = {};
+                age:
+                    document
+                        .getElementById("studentAge")
+                        .value.trim(),
 
-        renderCurrentQuestion();
-    });
+                education:
+                    selectedEducation
+            };
+
+            document
+                .getElementById("studentInfoCard")
+                .classList.add("hidden");
+
+            document
+                .getElementById("quizCard")
+                .classList.remove("hidden");
+
+            currentQuestionIndex = 0;
+            selectedAnswers = {};
+
+            renderCurrentQuestion();
+        }
+    );
 }
 
 function initQuizSystem() {
-    const nextBtn = document.getElementById("nextQuestionBtn");
-    const prevBtn = document.getElementById("prevQuestionBtn");
+    const nextBtn =
+        document.getElementById("nextQuestionBtn");
+
+    const prevBtn =
+        document.getElementById("prevQuestionBtn");
 
     if (!nextBtn || !prevBtn) {
         return;
     }
 
     nextBtn.addEventListener("click", function () {
-        const currentQuestion = interactiveQuestions[currentQuestionIndex];
-        const selected = document.querySelector(`input[name="${currentQuestion.id}"]:checked`);
+        const currentQuestion =
+            interactiveQuestions[currentQuestionIndex];
+
+        const selected =
+            document.querySelector(
+                `input[name="${currentQuestion.id}"]:checked`
+            );
 
         if (!selected) {
-            alert("Please select an answer before continuing.");
+            alert(
+                "Please select an answer before continuing."
+            );
+
             return;
         }
 
-        selectedAnswers[currentQuestion.id] = Number(selected.value);
+        selectedAnswers[currentQuestion.id] =
+            Number(selected.value);
 
-        if (currentQuestionIndex < interactiveQuestions.length - 1) {
+        if (
+            currentQuestionIndex <
+            interactiveQuestions.length - 1
+        ) {
             currentQuestionIndex++;
+
             renderCurrentQuestion();
         } else {
             generateFinalResult();
@@ -544,118 +654,194 @@ function initQuizSystem() {
     prevBtn.addEventListener("click", function () {
         if (currentQuestionIndex > 0) {
             currentQuestionIndex--;
+
             renderCurrentQuestion();
         }
     });
 }
 
 function renderCurrentQuestion() {
-    const questionArea = document.getElementById("questionArea");
+    const questionArea =
+        document.getElementById("questionArea");
 
     if (!questionArea) {
         return;
     }
 
-    const question = interactiveQuestions[currentQuestionIndex];
+    const question =
+        interactiveQuestions[currentQuestionIndex];
 
-    document.getElementById("quizTitle").textContent = question.badge;
-    document.getElementById("currentQuestionNumber").textContent = currentQuestionIndex + 1;
+    document.getElementById("quizTitle").textContent =
+        question.badge;
 
-    const progressPercent = ((currentQuestionIndex + 1) / interactiveQuestions.length) * 100;
-    document.getElementById("quizProgressFill").style.width = progressPercent + "%";
+    document.getElementById(
+        "currentQuestionNumber"
+    ).textContent = currentQuestionIndex + 1;
+
+    const progressPercent =
+        (
+            (currentQuestionIndex + 1) /
+            interactiveQuestions.length
+        ) * 100;
+
+    document.getElementById(
+        "quizProgressFill"
+    ).style.width = progressPercent + "%";
 
     let optionHTML = "";
 
     question.options.forEach(function (option) {
-        const checked = selectedAnswers[question.id] === option.risk ? "checked" : "";
+        const checked =
+            selectedAnswers[question.id] === option.risk
+                ? "checked"
+                : "";
 
         optionHTML += `
             <label class="fun-option wide-option">
-                <input type="radio" name="${question.id}" value="${option.risk}" ${checked}>
+
+                <input
+                    type="radio"
+                    name="${question.id}"
+                    value="${option.risk}"
+                    ${checked}
+                >
+
                 <p>${option.text}</p>
+
             </label>
         `;
     });
 
     questionArea.innerHTML = `
-        <div class="single-question-card">
-            <div class="question-badge">${question.badge}</div>
+        <div
+            class="single-question-card ${question.category}-question"
+        >
 
-            <div class="visual-question-box">${question.visual}</div>
+            <div class="question-badge">
+                ${question.badge}
+            </div>
 
-            <h3>${question.question}</h3>
+            <div class="visual-question-box">
+                ${question.visual}
+            </div>
+
+            <h3>
+                ${question.question}
+            </h3>
 
             <div class="fun-options">
                 ${optionHTML}
             </div>
+
         </div>
     `;
 
-    const prevBtn = document.getElementById("prevQuestionBtn");
-    const nextBtn = document.getElementById("nextQuestionBtn");
+    const prevBtn =
+        document.getElementById("prevQuestionBtn");
 
-    prevBtn.style.visibility = currentQuestionIndex === 0 ? "hidden" : "visible";
+    const nextBtn =
+        document.getElementById("nextQuestionBtn");
 
-    if (currentQuestionIndex === interactiveQuestions.length - 1) {
-        nextBtn.textContent = "Generate ADI Score";
+    prevBtn.style.visibility =
+        currentQuestionIndex === 0
+            ? "hidden"
+            : "visible";
+
+    if (
+        currentQuestionIndex ===
+        interactiveQuestions.length - 1
+    ) {
+        nextBtn.textContent =
+            "Generate ADI Score";
     } else {
-        nextBtn.textContent = "Next Question";
+        nextBtn.textContent =
+            "Next Question";
     }
 }
 
 function generateFinalResult() {
     const categoryScores = {
         usage: [],
-        reliance: [],
-        verification: [],
         critical: [],
         creativity: [],
-        academic: []
+        verification: []
     };
 
     interactiveQuestions.forEach(function (question) {
-        const risk = selectedAnswers[question.id];
+        const risk =
+            selectedAnswers[question.id];
+
         categoryScores[question.category].push(risk);
     });
 
-    const usageScore = average(categoryScores.usage);
-    const relianceScore = average(categoryScores.reliance);
-    const verificationScore = average(categoryScores.verification);
-    const criticalScore = average(categoryScores.critical);
-    const creativityScore = average(categoryScores.creativity);
-    const academicScore = average(categoryScores.academic);
+    const usageScore =
+        Math.round(
+            average(categoryScores.usage)
+        );
+
+    const criticalScore =
+        Math.round(
+            average(categoryScores.critical)
+        );
+
+    const creativityScore =
+        Math.round(
+            average(categoryScores.creativity)
+        );
+
+    const verificationScore =
+        Math.round(
+            average(categoryScores.verification)
+        );
 
     const finalScore =
-        usageScore * 0.20 +
-        relianceScore * 0.25 +
-        verificationScore * 0.20 +
-        criticalScore * 0.15 +
-        creativityScore * 0.10 +
-        academicScore * 0.10;
-
-    const roundedScore = Math.round(finalScore);
+        Math.round(
+            usageScore * 0.25 +
+            criticalScore * 0.25 +
+            creativityScore * 0.25 +
+            verificationScore * 0.25
+        );
 
     const result = {
         id: Date.now(),
-        date: new Date().toLocaleString(),
-        student: studentProfile,
-        score: roundedScore,
-        level: getDependencyLevel(roundedScore),
-        message: getResultMessage(roundedScore),
+
+        date:
+            new Date().toLocaleString(),
+
+        student:
+            studentProfile,
+
+        score:
+            finalScore,
+
+        level:
+            getDependencyLevel(finalScore),
+
+        message:
+            getResultMessage(finalScore),
+
         breakdown: {
-            "AI Usage Behavior": Math.round(usageScore),
-            "Reliance on AI": Math.round(relianceScore),
-            "Lack of Verification": Math.round(verificationScore),
-            "Critical Thinking Risk": Math.round(criticalScore),
-            "Creativity Risk": Math.round(creativityScore),
-            "Academic Impact": Math.round(academicScore)
+            "AI Usage Behavior":
+                usageScore,
+
+            "Critical Thinking Risk":
+                criticalScore,
+
+            "Creativity Risk":
+                creativityScore,
+
+            "Lack of Verification":
+                verificationScore
         },
-        recommendations: getRecommendations(roundedScore)
+
+        recommendations:
+            getRecommendations(finalScore)
     };
 
     saveAssessmentResult(result);
 
-    window.location.href = "result.html";
+    window.location.href =
+        "result.html";
 }
 
 function average(numbers) {
@@ -690,25 +876,27 @@ function getDependencyLevel(score) {
 
 function getResultMessage(score) {
     if (score <= 30) {
-        return "You use AI as a supportive learning tool while maintaining independent thinking and verification habits.";
+        return "You use AI in a balanced way and maintain independent learning behavior.";
     }
 
     if (score <= 60) {
-        return "You use AI regularly, but your dependency level is still manageable with stronger verification and independent learning practices.";
+        return "You use AI frequently but still show some independent thinking and verification habit.";
     }
 
     if (score <= 80) {
-        return "Your result indicates a high dependency risk. Excessive reliance on AI may affect critical thinking, creativity, and conceptual understanding.";
+        return "You depend heavily on AI and may show reduced confidence, weak verification habit, or lower independent problem-solving ability.";
     }
 
-    return "Your result indicates very high AI dependency. You should reduce direct reliance on AI and strengthen independent academic effort.";
+    return "You show strong AI dependency and may face difficulty in independent problem-solving, deep thinking, and originality.";
 }
 
 function getRecommendations(score) {
     if (score <= 30) {
         return [
             "Continue solving academic problems independently before using AI.",
+
             "Use AI mainly for explanation, brainstorming, and checking understanding.",
+
             "Keep verifying AI-generated information from trusted academic sources."
         ];
     }
@@ -716,8 +904,11 @@ function getRecommendations(score) {
     if (score <= 60) {
         return [
             "Try to form your own answer before asking AI.",
+
             "Verify AI-generated responses using books, teachers, or reliable sources.",
+
             "Avoid direct copy-paste from AI tools.",
+
             "Use AI as a learning assistant, not as a replacement for your own effort."
         ];
     }
@@ -725,32 +916,47 @@ function getRecommendations(score) {
     if (score <= 80) {
         return [
             "Attempt each academic task manually before using AI support.",
+
             "Do not submit AI-generated answers without understanding them.",
+
             "Practice critical thinking questions without AI assistance.",
+
             "Write your own explanation after receiving AI suggestions.",
+
             "Set a time limit for AI usage during academic work."
         ];
     }
 
     return [
         "Reduce direct dependency on AI-generated answers.",
+
         "Read class materials before using AI tools.",
+
         "Discuss difficult topics with teachers or classmates.",
+
         "Use AI only for guidance, not for final answers.",
+
         "Practice writing, problem-solving, and reasoning independently every day."
     ];
 }
 
 function saveAssessmentResult(result) {
-    const history = getAssessmentHistory();
+    const history =
+        getAssessmentHistory();
 
     history.push(result);
 
-    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+    localStorage.setItem(
+        HISTORY_STORAGE_KEY,
+        JSON.stringify(history)
+    );
 }
 
 function getAssessmentHistory() {
-    const savedData = localStorage.getItem(HISTORY_STORAGE_KEY);
+    const savedData =
+        localStorage.getItem(
+            HISTORY_STORAGE_KEY
+        );
 
     if (!savedData) {
         return [];
@@ -760,7 +966,8 @@ function getAssessmentHistory() {
 }
 
 function getLatestResult() {
-    const history = getAssessmentHistory();
+    const history =
+        getAssessmentHistory();
 
     if (history.length === 0) {
         return null;
@@ -768,49 +975,189 @@ function getLatestResult() {
 
     return history[history.length - 1];
 }
-
 function initResultPage() {
-    const resultBox = document.getElementById("resultBox");
+    const resultBox =
+        document.getElementById("resultBox");
 
     if (!resultBox) {
         return;
     }
 
-    const noResultBox = document.getElementById("noResultBox");
-    const latestResult = getLatestResult();
+    const noResultBox =
+        document.getElementById("noResultBox");
+
+    const latestResult =
+        getLatestResult();
 
     if (!latestResult) {
         noResultBox.classList.remove("hidden");
         resultBox.classList.add("hidden");
+
         return;
     }
 
     noResultBox.classList.add("hidden");
     resultBox.classList.remove("hidden");
 
-    document.getElementById("resultScore").textContent = latestResult.score;
-    document.getElementById("resultLevel").textContent = latestResult.level;
-    document.getElementById("resultMessage").textContent = latestResult.message;
+    document.getElementById(
+        "resultScore"
+    ).textContent = latestResult.score;
 
-    document.getElementById("profileEmail").textContent = latestResult.student.email || "---";
-    document.getElementById("profileName").textContent = latestResult.student.name || "---";
-    document.getElementById("profileAge").textContent = latestResult.student.age || "---";
-    document.getElementById("profileEducation").textContent = latestResult.student.education || "---";
+    document.getElementById(
+        "resultLevel"
+    ).textContent = latestResult.level;
 
-    renderBreakdown(latestResult.breakdown);
-    renderRecommendations(latestResult.recommendations);
+    document.getElementById(
+        "resultMessage"
+    ).textContent = latestResult.message;
 
-    const printBtn = document.getElementById("printBtn");
+    applyResultRiskStyle(
+        latestResult.score
+    );
+
+    document.getElementById(
+        "profileEmail"
+    ).textContent =
+        latestResult.student.email || "---";
+
+    document.getElementById(
+        "profileName"
+    ).textContent =
+        latestResult.student.name || "---";
+
+    document.getElementById(
+        "profileAge"
+    ).textContent =
+        latestResult.student.age || "---";
+
+    document.getElementById(
+        "profileEducation"
+    ).textContent =
+        latestResult.student.education || "---";
+
+    renderBreakdown(
+        latestResult.breakdown
+    );
+
+    renderRecommendations(
+        latestResult.recommendations
+    );
+
+    const printBtn =
+        document.getElementById("printBtn");
 
     if (printBtn) {
-        printBtn.addEventListener("click", function () {
-            window.print();
-        });
+        printBtn.addEventListener(
+            "click",
+            function () {
+                window.print();
+            }
+        );
     }
 }
 
+function getScoreClass(score) {
+    if (score <= 30) {
+        return "score-low";
+    }
+
+    if (score <= 60) {
+        return "score-moderate";
+    }
+
+    if (score <= 80) {
+        return "score-high";
+    }
+
+    return "score-very-high";
+}
+
+function applyResultRiskStyle(score) {
+    const scoreClass =
+        getScoreClass(score);
+
+    const scoreRing =
+        document.getElementById("scoreRing");
+
+    const resultSummaryCard =
+        document.getElementById(
+            "resultSummaryCard"
+        );
+
+    const resultLevel =
+        document.getElementById(
+            "resultLevel"
+        );
+
+    const riskAlert =
+        document.getElementById(
+            "riskAlert"
+        );
+
+    if (scoreRing) {
+        scoreRing.classList.add(
+            scoreClass
+        );
+    }
+
+    if (resultSummaryCard) {
+        resultSummaryCard.classList.add(
+            scoreClass
+        );
+    }
+
+    if (resultLevel) {
+        resultLevel.classList.add(
+            scoreClass + "-text"
+        );
+    }
+
+    if (riskAlert && score >= 61) {
+        riskAlert.classList.remove("hidden");
+
+        if (score >= 81) {
+            riskAlert.classList.add(
+                "risk-alert-critical"
+            );
+
+            riskAlert.textContent =
+                "Critical Alert: Your ADI score indicates very high AI dependency. Immediate improvement in independent thinking, creativity, and verification habits is strongly recommended.";
+        } else {
+            riskAlert.classList.add(
+                "risk-alert-high"
+            );
+
+            riskAlert.textContent =
+                "High-Risk Warning: Your ADI score is 61 or above. Reduce direct reliance on AI and strengthen independent problem-solving and verification habits.";
+        }
+    }
+}
+
+/*
+    Dimension color rule:
+
+    0–60   = Normal blue
+    61–80  = Red
+    81–100 = Dark red
+*/
+
+function getDimensionRiskClass(value) {
+    if (value >= 81) {
+        return "dimension-critical";
+    }
+
+    if (value >= 61) {
+        return "dimension-high";
+    }
+
+    return "dimension-normal";
+}
+
 function renderBreakdown(breakdown) {
-    const breakdownContainer = document.getElementById("breakdownContainer");
+    const breakdownContainer =
+        document.getElementById(
+            "breakdownContainer"
+        );
 
     if (!breakdownContainer) {
         return;
@@ -818,29 +1165,57 @@ function renderBreakdown(breakdown) {
 
     breakdownContainer.innerHTML = "";
 
-    Object.keys(breakdown).forEach(function (key) {
-        const value = breakdown[key];
+    Object.keys(breakdown).forEach(
+        function (key) {
+            const value =
+                breakdown[key];
 
-        const breakdownItem = document.createElement("div");
-        breakdownItem.className = "breakdown-item";
+            const riskClass =
+                getDimensionRiskClass(value);
 
-        breakdownItem.innerHTML = `
-            <div class="breakdown-top">
-                <span>${key}</span>
-                <span>${value}%</span>
-            </div>
+            const breakdownItem =
+                document.createElement("div");
 
-            <div class="progress-bar">
-                <div class="progress-fill" style="width: ${value}%;"></div>
-            </div>
-        `;
+            breakdownItem.className =
+                "breakdown-item";
 
-        breakdownContainer.appendChild(breakdownItem);
-    });
+            breakdownItem.innerHTML = `
+                <div class="breakdown-top">
+
+                    <span>
+                        ${key}
+                    </span>
+
+                    <span
+                        class="breakdown-value ${riskClass}"
+                    >
+                        ${value}%
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill ${riskClass}"
+                        style="width: ${value}%;"
+                    ></div>
+
+                </div>
+            `;
+
+            breakdownContainer.appendChild(
+                breakdownItem
+            );
+        }
+    );
 }
 
 function renderRecommendations(recommendations) {
-    const recommendationList = document.getElementById("recommendationList");
+    const recommendationList =
+        document.getElementById(
+            "recommendationList"
+        );
 
     if (!recommendationList) {
         return;
@@ -848,48 +1223,148 @@ function renderRecommendations(recommendations) {
 
     recommendationList.innerHTML = "";
 
-    recommendations.forEach(function (recommendation) {
-        const li = document.createElement("li");
-        li.textContent = recommendation;
-        recommendationList.appendChild(li);
-    });
+    recommendations.forEach(
+        function (recommendation) {
+            const li =
+                document.createElement("li");
+
+            li.textContent =
+                recommendation;
+
+            recommendationList.appendChild(li);
+        }
+    );
 }
 
 function initDashboardPage() {
-    const totalAttempts = document.getElementById("totalAttempts");
+    const totalAttempts =
+        document.getElementById(
+            "totalAttempts"
+        );
 
     if (!totalAttempts) {
         return;
     }
 
-    const history = getAssessmentHistory();
+    const history =
+        getAssessmentHistory();
 
-    const averageScore = calculateAverageScore(history);
+    const averageScore =
+        calculateAverageScore(history);
 
-    const highRiskCases = history.filter(function (item) {
-        return item.score >= 61;
-    }).length;
+    const highRiskCases =
+        history.filter(function (item) {
+            return item.score >= 61;
+        }).length;
 
-    const latest = history.length > 0 ? history[history.length - 1].score : 0;
+    const latest =
+        history.length > 0
+            ? history[history.length - 1].score
+            : 0;
 
-    document.getElementById("totalAttempts").textContent = history.length;
-    document.getElementById("averageScore").textContent = averageScore;
-    document.getElementById("highRiskCases").textContent = highRiskCases;
-    document.getElementById("latestScore").textContent = latest;
+    document.getElementById(
+        "totalAttempts"
+    ).textContent = history.length;
+
+    const averageScoreElement =
+        document.getElementById(
+            "averageScore"
+        );
+
+    const highRiskElement =
+        document.getElementById(
+            "highRiskCases"
+        );
+
+    const latestScoreElement =
+        document.getElementById(
+            "latestScore"
+        );
+
+    averageScoreElement.textContent =
+        averageScore;
+
+    highRiskElement.textContent =
+        highRiskCases;
+
+    latestScoreElement.textContent =
+        latest;
+
+    const averageScoreClass =
+        getScoreClass(averageScore);
+
+    const latestScoreClass =
+        getScoreClass(latest);
+
+    averageScoreElement.classList.add(
+        averageScoreClass
+    );
+
+    latestScoreElement.classList.add(
+        latestScoreClass
+    );
+
+    if (
+        averageScoreElement.closest(
+            ".dashboard-card"
+        )
+    ) {
+        averageScoreElement
+            .closest(".dashboard-card")
+            .classList.add(
+                averageScoreClass + "-card"
+            );
+    }
+
+    if (
+        latestScoreElement.closest(
+            ".dashboard-card"
+        )
+    ) {
+        latestScoreElement
+            .closest(".dashboard-card")
+            .classList.add(
+                latestScoreClass + "-card"
+            );
+    }
+
+    if (highRiskCases > 0) {
+        highRiskElement.classList.add(
+            "score-high"
+        );
+
+        highRiskElement
+            .closest(".dashboard-card")
+            .classList.add(
+                "score-high-card"
+            );
+    }
 
     renderHistoryTable(history);
 
-    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const clearHistoryBtn =
+        document.getElementById(
+            "clearHistoryBtn"
+        );
 
     if (clearHistoryBtn) {
-        clearHistoryBtn.addEventListener("click", function () {
-            const confirmClear = confirm("Are you sure you want to clear all saved assessment history?");
+        clearHistoryBtn.addEventListener(
+            "click",
+            function () {
+                const confirmClear =
+                    confirm(
+                        "Are you sure you want to clear all saved assessment history?"
+                    );
 
-            if (confirmClear) {
-                localStorage.removeItem(HISTORY_STORAGE_KEY);
-                location.reload();
+                if (confirmClear) {
+                    localStorage.removeItem(
+                        HISTORY_STORAGE_KEY
+                    );
+
+                    location.reload();
+                }
             }
-        });
+        );
     }
 }
 
@@ -904,11 +1379,16 @@ function calculateAverageScore(history) {
         total = total + item.score;
     });
 
-    return Math.round(total / history.length);
+    return Math.round(
+        total / history.length
+    );
 }
 
 function renderHistoryTable(history) {
-    const historyTableBody = document.getElementById("historyTableBody");
+    const historyTableBody =
+        document.getElementById(
+            "historyTableBody"
+        );
 
     if (!historyTableBody) {
         return;
@@ -917,7 +1397,9 @@ function renderHistoryTable(history) {
     if (history.length === 0) {
         historyTableBody.innerHTML = `
             <tr>
-                <td colspan="7">No data available.</td>
+                <td colspan="7">
+                    No data available.
+                </td>
             </tr>
         `;
 
@@ -926,23 +1408,51 @@ function renderHistoryTable(history) {
 
     historyTableBody.innerHTML = "";
 
-    const reversedHistory = [...history].reverse();
+    const reversedHistory =
+        [...history].reverse();
 
-    reversedHistory.forEach(function (item) {
-        const row = document.createElement("tr");
+    reversedHistory.forEach(
+        function (item) {
+            const row =
+                document.createElement("tr");
 
-        row.innerHTML = `
-            <td>${item.date}</td>
-            <td>${item.student.email || "---"}</td>
-            <td>${item.student.name || "---"}</td>
-            <td>${item.student.age || "---"}</td>
-            <td>${item.student.education || "---"}</td>
-            <td>${item.score}</td>
-            <td class="${getLevelClass(item.score)}">${item.level}</td>
-        `;
+            row.innerHTML = `
+                <td>
+                    ${item.date}
+                </td>
 
-        historyTableBody.appendChild(row);
-    });
+                <td>
+                    ${item.student.email || "---"}
+                </td>
+
+                <td>
+                    ${item.student.name || "---"}
+                </td>
+
+                <td>
+                    ${item.student.age || "---"}
+                </td>
+
+                <td>
+                    ${item.student.education || "---"}
+                </td>
+
+                <td
+                    class="${getScoreClass(item.score)}-text"
+                >
+                    ${item.score}
+                </td>
+
+                <td
+                    class="${getLevelClass(item.score)}"
+                >
+                    ${item.level}
+                </td>
+            `;
+
+            historyTableBody.appendChild(row);
+        }
+    );
 }
 
 function getLevelClass(score) {
